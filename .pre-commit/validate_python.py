@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import ast
+import logging
 import sys
 from pathlib import Path
 
@@ -24,6 +25,8 @@ SKIP_DIR_NAMES = frozenset(
     }
 )
 SKIP_FILE_PREFIXES = ("._",)
+
+logger = logging.getLogger(__name__)
 
 
 def repo_root() -> Path:
@@ -86,12 +89,12 @@ def resolve_module(module: str | None, level: int, package: str | None, root: Pa
 
 
 def package_for_file(path: Path, root: Path) -> str | None:
-    rel = path.relative_to(root)
-    parts = list(rel.parts)
-    if parts[-1] != "__init__.py":
-        parts[-1] = parts[-1][:-3]
-    else:
-        parts = parts[:-1]
+    """Return the dotted package that contains ``path``.
+
+    Relative imports resolve against the containing package: for ``pkg/mod.py`` that is
+    ``pkg``, and for ``pkg/__init__.py`` it is ``pkg`` itself.
+    """
+    parts = list(path.relative_to(root).parts[:-1])
     if not parts:
         return None
     return ".".join(parts)
@@ -185,6 +188,7 @@ def main() -> int:
         help="Validate every Python file in the git repo (pre-push)",
     )
     args = parser.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(message)s")
 
     root = repo_root()
     if args.all:
@@ -196,9 +200,9 @@ def main() -> int:
 
     errors = validate(paths, root)
     if errors:
-        print("Python validation failed:", file=sys.stderr)
+        logger.error("Python validation failed:")
         for err in errors:
-            print(f"  {err}", file=sys.stderr)
+            logger.error("  %s", err)
         return 1
     return 0
 
