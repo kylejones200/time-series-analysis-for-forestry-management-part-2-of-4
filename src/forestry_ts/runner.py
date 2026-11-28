@@ -7,8 +7,8 @@ import logging
 from pathlib import Path
 from typing import Any
 
+import matplotlib.pyplot as plt
 import pandas as pd
-import signalplot
 
 from forestry_ts import __version__
 from forestry_ts.config import configure_logging, load_config
@@ -21,13 +21,14 @@ from forestry_ts.figures import (
 from forestry_ts.model import evaluate, reconcile, run_model, wape
 from forestry_ts.paths import DEFAULT_PANEL_PATH, PROJECT_ROOT, resolve_project_path
 
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
+
 logger = logging.getLogger(__name__)
 
 
 def run(config_path: Path | str | None = None) -> dict[str, Any]:
     cfg = load_config(config_path)
     configure_logging(cfg)
-    signalplot.apply(font_family="serif")
     data_cfg = cfg.get("data") or {}
     panel_path = resolve_project_path(
         data_cfg.get("panel_path", DEFAULT_PANEL_PATH.relative_to(PROJECT_ROOT))
