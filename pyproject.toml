@@ -14,7 +14,6 @@ dependencies = [
     "pyfia>=1.3.0",
     "pyyaml>=6.0",
     "requests>=2.28.0",
-    "signalplot>=0.1",
 ]
 
 [project.optional-dependencies]

@@ -1,0 +1,22 @@
+# Shared plot style for Medium companion repos.
+# Load with: plt.style.use(Path(__file__).with_name("article.mplstyle"))
+font.family: serif
+font.size: 11
+axes.spines.top: False
+axes.spines.right: False
+axes.edgecolor: black
+axes.labelcolor: black
+axes.titlesize: 12
+axes.grid: False
+axes.prop_cycle: cycler(color=["black", "0.45", "0.7"], linestyle=["-", "--", ":"])
+xtick.color: black
+ytick.color: black
+xtick.direction: out
+ytick.direction: out
+lines.linewidth: 1.5
+lines.markersize: 4
+legend.frameon: False
+figure.figsize: 8, 4.5
+figure.dpi: 100
+savefig.dpi: 200
+savefig.bbox: tight
